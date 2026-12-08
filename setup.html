@@ -32,8 +32,8 @@
 
   <h2 id="backblaze-b2">Backblaze B2</h2>
   <ol>
-    <li>At backblaze.com, open <strong>Buckets</strong> and click <strong>Create a Bucket</strong>. Give it a name and set “Files in Bucket are” to <strong>Public</strong>. Backblaze may ask you to verify your email address or add a payment method before it allows a public bucket.</li>
-    <li>Open <strong>Application Keys</strong> and click <strong>Add a New Application Key</strong>. Allow access to the bucket you just made, with <strong>Read and Write</strong>.</li>
+    <li>At backblaze.com, open <strong>Buckets</strong> and click <strong>Create a Bucket</strong>. Give it a name and set “Files in Bucket are” to <strong>Public</strong>. Before it allows your first public bucket, Backblaze asks you to verify your email address (under My Settings) and to have made a payment, or to pay a small fee that is credited to your account.</li>
+    <li>Open <strong>Application Keys</strong> and click <strong>Add a New Application Key</strong>. Under “Allow access to Bucket(s)” choose the bucket you just made, set the type of access to <strong>Read and Write</strong>, and click <strong>Create New Key</strong>.</li>
     <li>Backblaze shows the <strong>keyID</strong> and the <strong>applicationKey</strong>. The applicationKey is shown only once, so keep the page open.</li>
     <li>In the app’s Storage step, choose <strong>Backblaze B2</strong>, paste the keyID and the applicationKey, and click <strong>Find Buckets</strong>. Choose your bucket.</li>
     <li>Click <strong>Save</strong>, then <strong>Test Connection</strong>.</li>
@@ -42,17 +42,18 @@
   <h2 id="cloudflare-r2">Cloudflare R2</h2>
   <ol>
     <li>In the Cloudflare dashboard, open <strong>R2</strong> and create a bucket.</li>
-    <li>In the bucket’s <strong>Settings</strong>, under public access, either enable the <strong>r2.dev</strong> public address or connect a domain of your own. Copy the public address (it looks like <code>https://pub-….r2.dev</code>). Cloudflare limits traffic on r2.dev addresses; a domain of your own has no such limit.</li>
+    <li>In the bucket’s <strong>Settings</strong>, either set <strong>Public Development URL</strong> to Enable, or connect a domain of your own under Custom Domains. Copy the public address (the development one looks like <code>https://pub-….r2.dev</code>). Cloudflare limits traffic on r2.dev addresses and means them for trying things out; a domain of your own has no such limit.</li>
     <li>On the R2 overview page, copy your <strong>Account ID</strong> (32 letters and digits).</li>
-    <li>Still in R2, open <strong>Manage API Tokens</strong> and create a token with <strong>Object Read &amp; Write</strong>, limited to your bucket. Cloudflare shows an <strong>Access Key ID</strong> and a <strong>Secret Access Key</strong>, once.</li>
+    <li>Still in R2, open <strong>Manage R2 API Tokens</strong> (the label varies a little) and click <strong>Create API Token</strong>. Choose <strong>Object Read &amp; Write</strong> and limit it to your bucket. Cloudflare shows an <strong>Access Key ID</strong> and a <strong>Secret Access Key</strong>, once.</li>
     <li>In the app’s Storage step, choose <strong>Cloudflare R2</strong> and fill in Account ID, Bucket name, Public address, Access key ID and Secret access key.</li>
     <li>Click <strong>Save</strong>, then <strong>Test Connection</strong>.</li>
   </ol>
 
   <h2 id="amazon-s3">Amazon S3</h2>
   <ol>
-    <li>In the AWS console, open <strong>S3</strong> and create a bucket. Note its Region (for example <code>us-east-1</code>). Turn off <strong>Block all public access</strong> for this bucket.</li>
-    <li>In the bucket’s <strong>Permissions</strong>, add this bucket policy so that files can be read by their address. Replace <code>YOUR-BUCKET</code> with the bucket’s name.
+    <li>In the AWS console, open <strong>S3</strong> and create a bucket. Note its Region (for example <code>us-east-1</code>).</li>
+    <li>Open the bucket’s <strong>Permissions</strong> tab. Under “Block public access (bucket settings)” click <strong>Edit</strong>, clear <strong>Block all public access</strong> and save. If AWS says public access is blocked for the whole account, that account setting has to be turned off as well.</li>
+    <li>Still under Permissions, click <strong>Edit</strong> beside <strong>Bucket policy</strong> and paste this, so that files can be read by their address. Replace <code>YOUR-BUCKET</code> with the bucket’s name.
 <pre>{
   "Version": "2012-10-17",
   "Statement": [{
