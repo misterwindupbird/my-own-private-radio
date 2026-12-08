@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Own Private Radio — Setting up storage</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+</head>
+<body>
+<header><div class="wrap">
+  <img src="icon.png" alt="">
+  <div>
+    <h1>My Own Private Radio</h1>
+    <p>Your Gemini Notebook Audio Overviews, as a private podcast.</p>
+    <nav><a href="./">Support</a><a href="setup.html">Storage setup</a><a href="privacy.html">Privacy Policy</a></nav>
+  </div>
+</div></header>
+<main class="wrap">
+  <h2>Setting up storage</h2>
+  <p>Your podcast’s files live in storage you own. Open the <strong>Storage</strong> step in the app’s main window, choose a service, and follow its steps below. With every service except Dropbox, use a bucket made only for this podcast: the app keeps its files in a folder with a long random name, and anyone with a file’s address can open it.</p>
+  <p><a href="#dropbox">Dropbox</a> · <a href="#backblaze-b2">Backblaze B2</a> · <a href="#cloudflare-r2">Cloudflare R2</a> · <a href="#amazon-s3">Amazon S3</a> · <a href="#other">Other S3-compatible</a></p>
+
+  <h2 id="dropbox">Dropbox</h2>
+  <p>The quickest: no keys and no bucket.</p>
+  <ol>
+    <li>In the Storage step, leave Service on <strong>Dropbox</strong> and click <strong>Connect Dropbox…</strong>.</li>
+    <li>Your browser opens Dropbox. Sign in if asked, then click <strong>Allow</strong>.</li>
+    <li>Back in the app, the step shows the account you connected. The app can only see its own folder in your Dropbox, not your other files.</li>
+  </ol>
+  <p>Dropbox Basic allows 20 GB of downloads a day across your shared links. That is plenty for a podcast you and a few others listen to.</p>
+
+  <h2 id="backblaze-b2">Backblaze B2</h2>
+  <ol>
+    <li>At backblaze.com, open <strong>Buckets</strong> and click <strong>Create a Bucket</strong>. Give it a name and set “Files in Bucket are” to <strong>Public</strong>. Backblaze may ask you to verify your email address or add a payment method before it allows a public bucket.</li>
+    <li>Open <strong>Application Keys</strong> and click <strong>Add a New Application Key</strong>. Allow access to the bucket you just made, with <strong>Read and Write</strong>.</li>
+    <li>Backblaze shows the <strong>keyID</strong> and the <strong>applicationKey</strong>. The applicationKey is shown only once, so keep the page open.</li>
+    <li>In the app’s Storage step, choose <strong>Backblaze B2</strong>, paste the keyID and the applicationKey, and click <strong>Find Buckets</strong>. Choose your bucket.</li>
+    <li>Click <strong>Save</strong>, then <strong>Test Connection</strong>.</li>
+  </ol>
+
+  <h2 id="cloudflare-r2">Cloudflare R2</h2>
+  <ol>
+    <li>In the Cloudflare dashboard, open <strong>R2</strong> and create a bucket.</li>
+    <li>In the bucket’s <strong>Settings</strong>, under public access, either enable the <strong>r2.dev</strong> public address or connect a domain of your own. Copy the public address (it looks like <code>https://pub-….r2.dev</code>). Cloudflare limits traffic on r2.dev addresses; a domain of your own has no such limit.</li>
+    <li>On the R2 overview page, copy your <strong>Account ID</strong> (32 letters and digits).</li>
+    <li>Still in R2, open <strong>Manage API Tokens</strong> and create a token with <strong>Object Read &amp; Write</strong>, limited to your bucket. Cloudflare shows an <strong>Access Key ID</strong> and a <strong>Secret Access Key</strong>, once.</li>
+    <li>In the app’s Storage step, choose <strong>Cloudflare R2</strong> and fill in Account ID, Bucket name, Public address, Access key ID and Secret access key.</li>
+    <li>Click <strong>Save</strong>, then <strong>Test Connection</strong>.</li>
+  </ol>
+
+  <h2 id="amazon-s3">Amazon S3</h2>
+  <ol>
+    <li>In the AWS console, open <strong>S3</strong> and create a bucket. Note its Region (for example <code>us-east-1</code>). Turn off <strong>Block all public access</strong> for this bucket.</li>
+    <li>In the bucket’s <strong>Permissions</strong>, add this bucket policy so that files can be read by their address. Replace <code>YOUR-BUCKET</code> with the bucket’s name.
+<pre>{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Principal": "*",
+    "Action": "s3:GetObject",
+    "Resource": "arn:aws:s3:::YOUR-BUCKET/*"
+  }]
+}</pre></li>
+    <li>In <strong>IAM</strong>, create a user for the app and give it this policy, again with your bucket’s name:
+<pre>{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow", "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::YOUR-BUCKET" },
+    { "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::YOUR-BUCKET/*" }
+  ]
+}</pre></li>
+    <li>For that user, create an <strong>access key</strong>. AWS shows the Access key ID and the Secret access key, once.</li>
+    <li>In the app’s Storage step, choose <strong>Amazon S3</strong> and fill in Region, Bucket name, Access key ID and Secret access key.</li>
+    <li>Click <strong>Save</strong>, then <strong>Test Connection</strong>.</li>
+  </ol>
+
+  <h2 id="other">Other S3-compatible storage</h2>
+  <p>Most services that speak the S3 protocol work, Wasabi included. You need:</p>
+  <ul>
+    <li>a bucket whose files can be read by anyone who has their address;</li>
+    <li>the service’s <strong>Endpoint</strong> (for example <code>https://s3.your-provider.com</code>) and the bucket’s Region, if the service has regions;</li>
+    <li>the <strong>Public address</strong> files are served from, if it differs from the endpoint;</li>
+    <li>an access key that can list, read, write and delete files in that bucket.</li>
+  </ul>
+  <p>In the app’s Storage step, choose <strong>Other S3-compatible</strong>, fill these in, click <strong>Save</strong>, then <strong>Test Connection</strong>.</p>
+
+  <h2>If Test Connection fails</h2>
+  <p>The app says which part failed. The usual causes: the bucket is not public, the key is limited to a different bucket, or the key cannot write. If you are stuck, <a href="./#help">ask for help</a>.</p>
+</main>
+<footer><div class="wrap">
+  My Own Private Radio is an independent app and is not affiliated with or endorsed by Google or Dropbox. Gemini and NotebookLM are trademarks of Google LLC.
+</div></footer>
+</body>
+</html>

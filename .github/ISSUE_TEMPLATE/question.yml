@@ -1,0 +1,14 @@
+name: Question or suggestion
+description: How to do something, or something you would like the app to do.
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Please do not post your feed address, keys or passwords.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question or suggestion
+    validations:
+      required: true

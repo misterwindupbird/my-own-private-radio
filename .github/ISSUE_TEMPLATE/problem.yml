@@ -1,0 +1,53 @@
+name: Something isn't working
+description: The app shows a problem, or does not do what you expected.
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Please do not post your feed address, keys or passwords: anyone who has a feed address can listen to it.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what the app says. Copy the app's words if you can.
+    validations:
+      required: true
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step is it about?
+      options:
+        - Gemini Notebook (signing in, finding audio)
+        - This Mac (checking, publishing)
+        - Storage
+        - Podcast apps (subscribing, episodes not appearing)
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: storage
+    attributes:
+      label: Storage service
+      options:
+        - Dropbox
+        - Backblaze B2
+        - Cloudflare R2
+        - Amazon S3
+        - Wasabi
+        - Other S3-compatible
+        - Not set up yet
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: App version and macOS version
+      description: "The app's version is under My Own Private Radio › About. macOS is under Apple menu › About This Mac."
+      placeholder: "1.0 (3), macOS 15.2"
+  - type: textarea
+    id: report
+    attributes:
+      label: Diagnostic report (optional)
+      description: "In the app: Help › Send Diagnostics…, then Copy, and paste here. It leaves out your feed address, account and storage names, keys and titles."
+      render: text

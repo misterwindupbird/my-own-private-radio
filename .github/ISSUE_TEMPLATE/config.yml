@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help and setup guides
+    url: https://misterwindupbird.github.io/my-own-private-radio/
+    about: Setup steps for each storage service, and answers to common questions.
+  - name: Ask privately by email
+    url: mailto:myownprivateradio.support@gmail.com
+    about: For anything you would rather not post in public.
