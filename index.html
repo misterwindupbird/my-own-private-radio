@@ -39,6 +39,11 @@
   <p>Click <strong>Restore from Storage</strong>. The app opens and reads your podcast back from your storage, at the same address; connect your storage first if it asks, then choose Continue. The files it couldn’t read are moved into a folder beside them, not deleted.</p>
   <h3>A new Audio Overview hasn’t appeared yet</h3>
   <p>The app checks Gemini Notebook every 15 minutes while it’s running (you can change this in the This Mac step of the main window), and ⌘R checks now. Only finished Audio Overviews are published. Overcast is told about new episodes at once; Apple Podcasts checks feeds on its own schedule, usually within a few hours.</p>
+  <h3>Does it work while my Mac is asleep?</h3>
+  <p>No. macOS stops every app while the Mac sleeps, so nothing is published then. When the Mac wakes, the app checks for new audio at once and catches up; nothing is lost. A dark screen is not sleep: if only the display is off, the app keeps working.</p>
+  <p>To get new episodes without touching the Mac, you can have it wake by itself once a day. Open Terminal and enter this, with the time you want (here 6:30 in the morning); it asks for your Mac’s password:</p>
+  <pre>sudo pmset repeat wakeorpoweron MTWRFSU 06:30:00</pre>
+  <p>To stop it again: <code>sudo pmset repeat cancel</code>. macOS keeps only one daily wake time. A laptop may need to be plugged in for this to work.</p>
   <h3>The app says to sign in again</h3>
   <p>Google sometimes ends sessions. Click Sign In and sign in again; anything already saved keeps publishing meanwhile.</p>
   <h3>Can I move my podcast to other storage?</h3>
